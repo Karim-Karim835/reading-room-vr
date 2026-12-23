@@ -1,6 +1,6 @@
 <!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>رُكن | Reading room</title>
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nook | Reading room</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#e6dece;color:#f9f6ed;font:16px "Segoe UI",Arial,sans-serif;overflow:hidden}canvas{display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
 header,nav,aside{position:fixed;z-index:2;display:flex;align-items:center;gap:8px;padding:8px;border:1px solid #ffffff28;border-radius:18px;background:#192c2be8;box-shadow:0 6px 26px #18140922;backdrop-filter:blur(12px)}
@@ -39,10 +39,10 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
 
 </script></head>
 <body>
-<header><strong>رُكن</strong><div>غرفة القراءة<small id="label"></small></div></header>
-<aside>اسحب للنظر حولك &nbsp; / &nbsp; الأسهم للحركة</aside>
+<header><strong>Nook</strong><div>Reading room<small id="label"></small></div></header>
+<aside>Drag to look around &nbsp; / &nbsp; Arrow keys to move</aside>
 <nav></nav>
-<dialog><h2>فحص الواقع الافتراضي</h2><p id="result"></p><pre dir="ltr"></pre><button id="enter" hidden>دخول VR</button> <button id="close">رجوع</button></dialog>
+<dialog><h2>VR compatibility</h2><p id="result"></p><pre dir="ltr"></pre><button id="enter" hidden>Enter VR</button> <button id="close">Close</button></dialog>
 
 <script>
 (()=>{
@@ -145,7 +145,7 @@ const fill=new T.DirectionalLight(0xfff6ec,.68);fill.position.set(2,2,3);scene.a
 
 let choice=0,dirty=true,buttons=[],yaw=0,pitch=-.205;
 function button(text,fn){let b=document.createElement('button');b.textContent=text;b.onclick=fn;$('nav').append(b);return b}
-const names=STAGE===3?['قبل التعديل','بعد التعديل']:['أ  /  ضوء النهار','ب  /  ضوء المساء'];
+const names=STAGE===3?['Before','After']:['A · Daylight','B · Evening'];
 function design(n){
  choice=n;
  const initial=STAGE===3&&n===0, evening=STAGE===5&&n===1;
@@ -158,7 +158,7 @@ function design(n){
  rug.position.x=evening?.24:-.31;rugMat.color.set(evening?0xb2bdc8:0xf1d7ae);
  lamp.intensity=evening?6.8:1.7;sun.intensity=evening?.38:2.22;
  sky.color.set(evening?0x8393ac:0xfff9df);fill.color.set(evening?0xffcfaa:0xfff6ec);
- $('#label').textContent=STAGE===4?'إضافة مصباح القراءة':names[n];
+ $('#label').textContent=STAGE===4?'Reading pendant':names[n];
  buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i===n));dirty=true
 }
 function aim(){cam.rotation.set(pitch,yaw,0,'YXZ');dirty=true}
@@ -166,9 +166,9 @@ function home(){rig.position.set(0,0,1.87);cam.position.set(0,1.53,0);yaw=0;pitc
 function size(){if(renderer.xr.isPresenting)return;cam.aspect=innerWidth/innerHeight;cam.fov=Math.max(60,Math.min(106,Math.atan(1.02/cam.aspect)*360/Math.PI));cam.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);dirty=true}
 window.addEventListener('resize',size);size();home();
 if(STAGE!==4)buttons=names.map((s,i)=>button(s,()=>design(i)));
-button('المدخل',home);
-button('المكتبة',()=>{rig.position.set(-.06,0,.49);pitch=-.18;yaw=-.46;aim()});
-if(STAGE===5)button('فحص VR',checkXR);
+button('Entrance',home);
+button('Bookcase',()=>{rig.position.set(-.06,0,.49);pitch=-.18;yaw=-.46;aim()});
+if(STAGE===5)button('Check VR',checkXR);
 design(STAGE===3?1:0);
 let prev;
 canvas.onpointerdown=e=>{prev=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId)};
@@ -186,7 +186,7 @@ async function checkXR(){
  enter.hidden=true;let status='navigator.xr unavailable',ok=false;
  try{if(navigator.xr){ok=await navigator.xr.isSessionSupported('immersive-vr');status="isSessionSupported('immersive-vr') = "+ok}}
  catch(e){status=e.name+' / '+e.message}
- $('#result').textContent=ok?'المتصفح يدعم الجلسة الغامرة. بدّل التصميم بزر الاختيار في وحدة التحكم.':'جلسة VR غير متاحة في بيئة الاختبار الحالية. يمكن استكشاف الغرفة على الشاشة.';
+ $('#result').textContent=ok?'Immersive VR is available. Use the controller’s select button to switch layouts.':'Immersive VR is unavailable in this browser and device setup. You can still explore the room on screen.';
  $('pre').textContent=['WebXR / '+new Date().toISOString(),'Secure context = '+isSecureContext,status,navigator.userAgent].join('\n\n');
  enter.hidden=!ok;dialog.showModal()
 }
